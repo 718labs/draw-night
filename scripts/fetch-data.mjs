@@ -20,11 +20,20 @@ for (const [key, cfg] of Object.entries(GAMES)) {
   const draws = nyl.data.draws;
   const upcoming = draws.find((d) => d.status === 4) || draws[0];
   const lastDone = draws.find((d) => d.results?.length);
+  // A draw whose time has passed but whose results are not posted yet
+  // (status 5). The app keeps showing it as pending instead of jumping
+  // ahead to the next draw.
+  const pending = draws.find((d) => d.status === 5 && !d.results?.length);
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(new URL('../data/latest.json', import.meta.url), 'utf8')).games[key]; } catch {}
+  const pendingDate = pending ? new Date(pending.drawTime).toISOString().slice(0, 10) : null;
+  const pendingJackpot = pendingDate && prev?.nextDrawDate === pendingDate ? prev.jackpot : (prev?.pendingDraw?.date === pendingDate ? prev.pendingDraw.jackpot : null);
   const reg = lastDone?.results?.find((r) => r.prizeTierId === 'Regular') || lastDone?.results?.[0];
   out.games[key] = {
     nextDrawDate: new Date(upcoming.drawTime).toISOString().slice(0, 10),
     jackpot: upcoming.estimatedJackpot || null,
     cashValue: upcoming.jackpots?.[0]?.cashAmount || null,
+    pendingDraw: pending ? { date: pendingDate, jackpot: pendingJackpot || null } : null,
     lastDraw: lastDone ? {
       date: new Date(lastDone.drawTime).toISOString().slice(0, 10),
       numbers: reg.primary.map(Number),

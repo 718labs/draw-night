@@ -58,6 +58,16 @@ function renderGameCards(){
     const jackpot = f && f.nextDrawDate===ndIso ? f.jackpot : null;
     const cash = f && f.nextDrawDate===ndIso ? f.cashValue : null;
     const last=f?.lastDraw;
+    const pending=f?.pendingDraw;
+    if(pending){
+      return `<article class="game-card ${g==='powerball'?'pb':'mm'}">
+      <h2>${cfg.name}</h2>
+      <div class="jackpot">${pending.jackpot?money(pending.jackpot):'Results pending…'}</div>
+      <div class="cash">Drawn ${fmtDate(pending.date)} · ${cfg.time} — winning numbers not posted yet</div>
+      <div class="next">Checking every few minutes. Next draw after this: <b>${fmtDate(ndIso)}</b> · ${cfg.time}</div>
+      ${last?`<div class="last"><div class="lbl">Previous draw · ${fmtDate(last.date)}${last.multiplier?' · '+last.multiplier+'×':''}</div>${ballsHtml(last.numbers,last.bonus,g,true)}</div>`:''}
+    </article>`;
+    }
     return `<article class="game-card ${g==='powerball'?'pb':'mm'}">
       <h2>${cfg.name}</h2>
       <div class="jackpot">${jackpot?money(jackpot):'Jackpot updating…'}</div>
