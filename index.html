@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Powerball and Mega Millions picks, results, jackpots and history. Your picks auto-checked after every draw.">
+<title>Draw Night — Powerball &amp; Mega Millions</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-ball"></span> Draw Night</div>
+  <button id="notifyBtn" class="ghost-btn" type="button">🔔 Alerts</button>
+</header>
+
+<main>
+  <section class="games" id="gameCards" aria-label="Jackpots and next draws"></section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="picks" class="tab active" type="button">My Picks</button>
+    <button role="tab" data-tab="results" class="tab" type="button">Results</button>
+    <button role="tab" data-tab="history" class="tab" type="button">History</button>
+  </nav>
+
+  <section id="tab-picks" class="panel">
+    <div class="picker card">
+      <div class="seg" id="gameSeg" role="group" aria-label="Choose game">
+        <button type="button" data-game="powerball" class="active">Powerball</button>
+        <button type="button" data-game="megamillions">Mega Millions</button>
+      </div>
+      <div class="current-pick" id="currentPick" aria-live="polite"></div>
+      <p class="hint" id="pickerHint"></p>
+      <div class="grid-label" id="mainLabel"></div>
+      <div class="num-grid" id="mainGrid"></div>
+      <div class="grid-label bonus-label" id="bonusLabel"></div>
+      <div class="num-grid bonus-grid" id="bonusGrid"></div>
+      <div class="picker-actions">
+        <button type="button" id="quick1" class="btn">⚡ Quick pick</button>
+        <button type="button" id="quick5" class="btn">Quick ×5</button>
+        <button type="button" id="clearPick" class="btn ghost">Clear</button>
+        <button type="button" id="savePick" class="btn primary" disabled>Save pick</button>
+      </div>
+      <p class="odds" id="oddsLine"></p>
+    </div>
+
+    <div class="picks-head">
+      <h2>Saved picks <span id="pickCount" class="count"></span></h2>
+      <div class="seg small" id="filterSeg">
+        <button type="button" data-filter="all" class="active">All</button>
+        <button type="button" data-filter="powerball">Powerball</button>
+        <button type="button" data-filter="megamillions">Mega</button>
+      </div>
+    </div>
+    <div id="pickList"></div>
+    <p class="empty" id="picksEmpty">No picks yet. Quick-pick a combo or tap numbers above — saved picks live on this device and get checked automatically after every draw.</p>
+  </section>
+
+  <section id="tab-results" class="panel" hidden>
+    <div id="latestResults"></div>
+    <h2 class="section-h">Upcoming draws</h2>
+    <div id="upcoming"></div>
+  </section>
+
+  <section id="tab-history" class="panel" hidden>
+    <div class="history-controls card">
+      <div class="seg" id="histGameSeg">
+        <button type="button" data-game="powerball" class="active">Powerball</button>
+        <button type="button" data-game="megamillions">Mega Millions</button>
+      </div>
+      <div class="seg small" id="histRangeSeg">
+        <button type="button" data-days="30">30 days</button>
+        <button type="button" data-days="90" class="active">90 days</button>
+        <button type="button" data-days="365">1 year</button>
+        <button type="button" data-days="0">All</button>
+      </div>
+      <label class="search">Find draws containing
+        <input id="histSearch" type="number" min="1" max="70" inputmode="numeric" placeholder="e.g. 7">
+      </label>
+    </div>
+    <p class="hint" id="histStatus"></p>
+    <div id="histList"></div>
+  </section>
+
+  <footer>
+    <p>Numbers from NY State open data and the NY Lottery; the official lottery record always prevails — check any winning ticket with the lottery. Picks are stored only on this device.</p>
+    <p>Play for fun, spend what you can afford to lose. Help: 1-800-GAMBLER.</p>
+    <p id="feedStamp"></p>
+  </footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
