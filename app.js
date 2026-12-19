@@ -58,7 +58,14 @@ function renderGameCards(){
     const jackpot = f && f.nextDrawDate===ndIso ? f.jackpot : null;
     const cash = f && f.nextDrawDate===ndIso ? f.cashValue : null;
     const last=f?.lastDraw;
-    const pending=f?.pendingDraw;
+    let pending=f?.pendingDraw;
+    if(!pending && last){
+      const prevDraw=nextDraw(g,new Date(Date.now()-7*864e5));
+      let cursor=prevDraw, expected=null;
+      while(cursor.getTime()<=Date.now()){ expected=cursor; cursor=nextDraw(g,new Date(cursor.getTime()+36e5)); }
+      const expectedIso=expected?.toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+      if(expectedIso && last.date<expectedIso) pending={date:expectedIso,jackpot:null};
+    }
     if(pending){
       return `<article class="game-card ${g==='powerball'?'pb':'mm'}">
       <h2>${cfg.name}</h2>
