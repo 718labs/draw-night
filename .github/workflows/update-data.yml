@@ -1,0 +1,23 @@
+name: Update lottery data
+on:
+  schedule:
+    - cron: '*/15 3-6 * * *'
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/fetch-data.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "draw-night-bot"
+          git config user.email "actions@github.com"
+          git add data/latest.json
+          git diff --cached --quiet || git commit -m "Update lottery data"
+          git push
