@@ -21,6 +21,7 @@ Powerball + Mega Millions picker and checker. Audience: casual lottery players. 
 ## Tech constraints
 - Static site, vanilla JS, no build step, zero external requests.
 - Deploy: GitHub Pages from `main` root under 718labs; relative paths only.
+- Asset cache-busting: `index.html` loads `style.css` and `app.js` with a shared `?v=YYYYMMDD-<short-sha>` query (currently `?v=20261223-0382b94`). **Bump that version in `index.html` whenever `style.css` or `app.js` changes**, and bump the `sw.js` CACHE name and its precached asset URLs to match, so browsers and the service worker never serve stale CSS/JS.
 
 ## Data
 - GitHub Actions cron fetches NY Lottery API server-side (every 15 min on draw nights, every 6 hours otherwise) and commits `data/latest.json`. History from NY State open data (Socrata `d6yy-54nr` Powerball, `5xaw-6ayf` Mega Millions) in the browser.
