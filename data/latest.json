@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T03:41:44.751Z",
+  "updatedAt": "2027-01-02T04:29:51.417Z",
   "games": {
     "powerball": {
       "nextDrawDate": "2027-01-02",
@@ -23,20 +23,17 @@
       "nextDrawDate": "2027-01-05",
       "jackpot": null,
       "cashValue": null,
-      "pendingDraw": {
-        "date": "2027-01-01",
-        "jackpot": 110000000
-      },
+      "pendingDraw": null,
       "lastDraw": {
-        "date": "2026-12-29",
+        "date": "2027-01-01",
         "numbers": [
-          2,
-          8,
-          28,
-          52,
-          55
+          15,
+          17,
+          21,
+          41,
+          69
         ],
-        "bonus": 5,
+        "bonus": 4,
         "multiplier": null
       }
     }
