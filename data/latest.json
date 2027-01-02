@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T05:19:37.343Z",
+  "updatedAt": "2027-01-02T06:09:37.183Z",
   "games": {
     "powerball": {
       "nextDrawDate": "2027-01-02",
@@ -21,8 +21,8 @@
     },
     "megamillions": {
       "nextDrawDate": "2027-01-05",
-      "jackpot": null,
-      "cashValue": null,
+      "jackpot": 125000000,
+      "cashValue": 50500000,
       "pendingDraw": null,
       "lastDraw": {
         "date": "2027-01-01",
